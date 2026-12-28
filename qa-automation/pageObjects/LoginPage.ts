@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator } from "@playwright/test";
 
 export class LoginPage {
   readonly page: Page;
@@ -9,14 +9,14 @@ export class LoginPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.#emailInput = page.locator('#email');
-    this.#passwordInput = page.locator('#password');
+    this.#emailInput = page.locator("#email");
+    this.#passwordInput = page.locator("#password");
     this.#loginButton = page.locator('button[type="submit"]');
-    this.errorMessage = page.getByRole('alert'); // спливне сповіщення про помилку входу
+    this.errorMessage = page.getByRole("alert"); // спливне сповіщення про помилку входу
   }
 
   async open(): Promise<void> {
-    await this.page.goto('/auth/login');
+    await this.page.goto("/auth/login");
   }
 
   async login(email: string, password: string): Promise<void> {
@@ -25,7 +25,3 @@ export class LoginPage {
     await this.#loginButton.click();
   }
 }
-
-
-
-

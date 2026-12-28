@@ -1,5 +1,5 @@
-import { Page, Locator } from '@playwright/test';
-import { RecipeCategory } from '../types/enums';
+import { Page, Locator } from "@playwright/test";
+import { RecipeCategory } from "../types/enums";
 
 export class AddRecipePage {
   readonly page: Page;
@@ -20,24 +20,28 @@ export class AddRecipePage {
 
   constructor(page: Page) {
     this.page = page;
-    this.photoInput = page.locator('#photoInput'); // data-testid немає, беремо id
-    this.titleInput = page.getByTestId('recipe-title-input');
-    this.descriptionInput = page.getByTestId('recipe-description-input');
-    this.timeInput = page.getByTestId('cooking-time-input');
-    this.caloriesInput = page.getByTestId('calories-input');
-    this.categoryDropdown = page.getByTestId('category-dropdown'); // react-select: testid на обгортці-label
-    this.ingredientDropdown = page.getByTestId('ingredients-dropdown'); // react-select: testid на обгортці-label
-    this.ingredientAmountInput = page.getByTestId('ingredients-amount-input');
-    this.addIngredientButton = page.getByRole('button', { name: 'Add new Ingredient' });
-    this.ingredientRows = page.locator('tr').filter({ has: page.locator('td') }); // рядки інгредієнтів без заголовка таблиці
-    this.instructionsInput = page.getByTestId('instructions-input');
-    this.publishButton = page.getByRole('button', { name: 'Publish Recipe' });
-    this.errorMessages = page.getByTestId('error-message'); // помилки валідації, кілька елементів одразу
-    this.successToast = page.getByText('Recipe created successfully!');
+    this.photoInput = page.locator("#photoInput"); // data-testid немає, беремо id
+    this.titleInput = page.getByTestId("recipe-title-input");
+    this.descriptionInput = page.getByTestId("recipe-description-input");
+    this.timeInput = page.getByTestId("cooking-time-input");
+    this.caloriesInput = page.getByTestId("calories-input");
+    this.categoryDropdown = page.getByTestId("category-dropdown"); // react-select: testid на обгортці-label
+    this.ingredientDropdown = page.getByTestId("ingredients-dropdown"); // react-select: testid на обгортці-label
+    this.ingredientAmountInput = page.getByTestId("ingredients-amount-input");
+    this.addIngredientButton = page.getByRole("button", {
+      name: "Add new Ingredient",
+    });
+    this.ingredientRows = page
+      .locator("tr")
+      .filter({ has: page.locator("td") }); // рядки інгредієнтів без заголовка таблиці
+    this.instructionsInput = page.getByTestId("instructions-input");
+    this.publishButton = page.getByRole("button", { name: "Publish Recipe" });
+    this.errorMessages = page.getByTestId("error-message"); // помилки валідації, кілька елементів одразу
+    this.successToast = page.getByText("Recipe created successfully!");
   }
 
   async open(): Promise<void> {
-    await this.page.goto('/add-recipe');
+    await this.page.goto("/add-recipe");
   }
 
   async uploadPhoto(filePath: string): Promise<void> {
@@ -62,18 +66,22 @@ export class AddRecipePage {
 
   async selectCategory(categoryName: RecipeCategory): Promise<void> {
     await this.categoryDropdown.click();
-    await this.page.getByRole('option', { name: categoryName, exact: true }).click();
+    await this.page
+      .getByRole("option", { name: categoryName, exact: true })
+      .click();
   }
 
   async addIngredient(ingredientName: string, amount: string): Promise<void> {
     await this.ingredientDropdown.click();
-    await this.page.getByRole('option', { name: ingredientName, exact: true }).click();
+    await this.page
+      .getByRole("option", { name: ingredientName, exact: true })
+      .click();
     await this.ingredientAmountInput.fill(amount);
     await this.addIngredientButton.click();
   }
 
   async removeIngredient(index: number): Promise<void> {
-    await this.ingredientRows.nth(index).locator('button').click();
+    await this.ingredientRows.nth(index).locator("button").click();
   }
 
   async fillInstructions(instructions: string): Promise<void> {
